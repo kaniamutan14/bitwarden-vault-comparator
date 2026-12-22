@@ -1,10 +1,10 @@
 {
   "encrypted": false,
   "folders": [
-    {"id": "f1a2b3c4-0000-0000-0000-000000000001", "name": "Email"},
-    {"id": "f1a2b3c4-0000-0000-0000-000000000002", "name": "Social"},
-    {"id": "f1a2b3c4-0000-0000-0000-000000000003", "name": "Finance"},
-    {"id": "f1a2b3c4-0000-0000-0000-000000000099", "name": "Streaming"}
+    { "id": "f1a2b3c4-0000-0000-0000-000000000001", "name": "Email" },
+    { "id": "f1a2b3c4-0000-0000-0000-000000000002", "name": "Social" },
+    { "id": "f1a2b3c4-0000-0000-0000-000000000003", "name": "Finance" },
+    { "id": "f1a2b3c4-0000-0000-0000-000000000099", "name": "Streaming" }
   ],
   "items": [
     {
@@ -13,19 +13,36 @@
       "name": "Google Mail",
       "folderId": "f1a2b3c4-0000-0000-0000-000000000001",
       "favorite": true,
-      "notes": "Primary email. Recovery phone: 555-0199 (updated)",
+      "reprompt": 1,
+      "creationDate": "2021-03-14T09:12:00.000Z",
+      "revisionDate": "2026-12-20T11:40:00.000Z",
+      "notes": "Primary email.\nRecovery phone: 555-0199 (updated)\nBackup contact: family@example.com\nPasskey enabled on phone",
       "login": {
         "username": "john.doe@gmail.com",
         "password": "N3w$tronG_Gm@il2026!",
         "totp": "otpauth://totp/Google:john.doe@gmail.com?secret=NEWTOTP3PXP&issuer=Google",
         "uris": [
-          {"uri": "https://mail.google.com", "match": null},
-          {"uri": "https://accounts.google.com", "match": null}
+          { "uri": "https://mail.google.com", "match": null },
+          { "uri": "https://accounts.google.com", "match": null }
+        ],
+        "fido2Credentials": [
+          {
+            "credentialId": "cred-google-01",
+            "keyType": "public-key",
+            "rpId": "google.com",
+            "userDisplayName": "John Doe",
+            "creationDate": "2026-12-10T08:00:00.000Z"
+          }
         ]
       },
       "fields": [
-        {"name": "Recovery Email", "value": "secure@proton.me", "type": 0},
-        {"name": "Recovery Phone", "value": "+1-555-0199", "type": 0}
+        { "name": "Recovery Email", "value": "secure@proton.me", "type": 0 },
+        { "name": "Support PIN", "value": "619384", "type": 1 },
+        { "name": "Recovery Phone", "value": "+1-555-0199", "type": 0 }
+      ],
+      "passwordHistory": [
+        { "password": "MyGm@ilP4ss2024!", "lastUsedDate": "2026-12-20T11:39:00.000Z" },
+        { "password": "OldGm@ilPass2022!", "lastUsedDate": "2024-01-10T10:00:00.000Z" }
       ]
     },
     {
@@ -34,14 +51,17 @@
       "name": "X (Twitter)",
       "folderId": "f1a2b3c4-0000-0000-0000-000000000002",
       "favorite": false,
+      "reprompt": 0,
+      "creationDate": "2020-07-02T18:05:00.000Z",
+      "revisionDate": "2026-11-12T15:18:00.000Z",
       "notes": null,
       "login": {
         "username": "johndoe",
         "password": "Tw1tter_Pass!",
         "totp": "otpauth://totp/X:johndoe?secret=XTWITTER123",
         "uris": [
-          {"uri": "https://x.com", "match": null},
-          {"uri": "https://twitter.com", "match": null}
+          { "uri": "https://x.com", "match": null },
+          { "uri": "https://twitter.com", "match": null }
         ]
       }
     },
@@ -49,9 +69,13 @@
       "id": "a1b2c3d4-0000-0000-0000-000000000099",
       "type": 2,
       "name": "Twitter 2FA Backup Codes",
+      "folderId": "f1a2b3c4-0000-0000-0000-000000000002",
       "favorite": false,
+      "reprompt": 1,
+      "creationDate": "2026-11-12T15:20:00.000Z",
+      "revisionDate": "2026-11-12T15:20:00.000Z",
       "notes": "2FA backup codes:\n11111111\n22222222\n33333333\n44444444 (new)",
-      "secureNote": {"type": 0}
+      "secureNote": { "type": 0 }
     },
     {
       "id": "a1b2c3d4-0000-0000-0000-000000000003",
@@ -59,12 +83,15 @@
       "name": "Bank of America",
       "folderId": "f1a2b3c4-0000-0000-0000-000000000003",
       "favorite": false,
+      "reprompt": 1,
+      "creationDate": "2019-11-20T08:00:00.000Z",
+      "revisionDate": "2025-12-01T16:45:00.000Z",
       "notes": "Checking account #12345",
       "login": {
         "username": "john_boa",
         "password": "B0A_Secur3!",
         "totp": "otpauth://totp/BoA?secret=AABBCCDD",
-        "uris": [{"uri": "https://www.bankofamerica.com", "match": null}]
+        "uris": [{ "uri": "https://www.bankofamerica.com", "match": null }]
       }
     },
     {
@@ -73,12 +100,15 @@
       "name": "Netflix",
       "folderId": "f1a2b3c4-0000-0000-0000-000000000099",
       "favorite": false,
+      "reprompt": 0,
+      "creationDate": "2026-10-03T18:30:00.000Z",
+      "revisionDate": "2026-12-18T21:05:00.000Z",
       "notes": null,
       "login": {
         "username": "john.doe@gmail.com",
         "password": "N3tflix_2026_Str0ng!",
         "totp": null,
-        "uris": [{"uri": "https://www.netflix.com", "match": null}]
+        "uris": [{ "uri": "https://www.netflix.com", "match": null }]
       }
     },
     {
@@ -86,14 +116,21 @@
       "type": 2,
       "name": "Server SSH Keys",
       "favorite": false,
-      "notes": "Production: ssh-rsa AAAA...key1\nStaging: ssh-rsa AAAA...key2\nDev: ssh-rsa AAAA...key3",
-      "secureNote": {"type": 0}
+      "reprompt": 0,
+      "creationDate": "2023-05-11T12:00:00.000Z",
+      "revisionDate": "2026-09-29T10:00:00.000Z",
+      "notes": "Production: ssh-ed25519 AAAAC3...key1\nStaging: ssh-ed25519 AAAAC3...key2\nDev: ssh-ed25519 AAAAC3...key3",
+      "secureNote": { "type": 0 }
     },
     {
       "id": "a1b2c3d4-0000-0000-0000-000000000006",
       "type": 3,
       "name": "Visa Platinum",
+      "folderId": "f1a2b3c4-0000-0000-0000-000000000003",
       "favorite": false,
+      "reprompt": 1,
+      "creationDate": "2022-08-18T10:30:00.000Z",
+      "revisionDate": "2026-12-02T09:15:00.000Z",
       "notes": null,
       "card": {
         "cardholderName": "John Doe",
@@ -109,6 +146,9 @@
       "type": 4,
       "name": "Personal Identity",
       "favorite": false,
+      "reprompt": 0,
+      "creationDate": "2021-01-10T07:00:00.000Z",
+      "revisionDate": "2026-08-14T14:40:00.000Z",
       "notes": null,
       "identity": {
         "title": "Mr",
@@ -129,12 +169,15 @@
       "name": "Disney Plus",
       "folderId": "f1a2b3c4-0000-0000-0000-000000000099",
       "favorite": false,
+      "reprompt": 0,
+      "creationDate": "2026-11-28T17:10:00.000Z",
+      "revisionDate": "2026-11-28T17:10:00.000Z",
       "notes": null,
       "login": {
         "username": "john.doe@gmail.com",
-        "password": "D1sn3y_Plus!",
+        "password": "Shared_Password_123!",
         "totp": null,
-        "uris": [{"uri": "https://www.disneyplus.com", "match": null}]
+        "uris": [{ "uri": "https://www.disneyplus.com", "match": null }]
       }
     },
     {
@@ -142,12 +185,48 @@
       "type": 1,
       "name": "GitHub",
       "favorite": true,
+      "reprompt": 0,
+      "creationDate": "2026-12-05T10:00:00.000Z",
+      "revisionDate": "2026-12-21T19:45:00.000Z",
       "notes": null,
       "login": {
         "username": "johndoe-dev",
-        "password": "G1tHub_Str0ng!",
+        "password": "Shared_Password_123!",
         "totp": "otpauth://totp/GitHub:johndoe-dev?secret=GHTOTP456",
-        "uris": [{"uri": "https://github.com", "match": null}]
+        "uris": [{ "uri": "https://github.com", "match": null }]
+      }
+    },
+    {
+      "id": "a1b2c3d4-0000-0000-0000-000000000022",
+      "type": 1,
+      "name": "GitHub Work Mirror",
+      "favorite": false,
+      "reprompt": 0,
+      "creationDate": "2026-12-08T10:00:00.000Z",
+      "revisionDate": "2026-12-08T10:00:00.000Z",
+      "notes": null,
+      "login": {
+        "username": "johndoe-dev",
+        "password": "Unique_Work_Password_987!",
+        "totp": null,
+        "uris": [{ "uri": "https://github.com/login", "match": null }]
+      }
+    },
+    {
+      "id": "a1b2c3d4-0000-0000-0000-000000000023",
+      "type": 1,
+      "name": "Expired Promo Site",
+      "favorite": false,
+      "reprompt": 0,
+      "creationDate": "2023-02-01T08:00:00.000Z",
+      "revisionDate": "2026-12-01T08:00:00.000Z",
+      "deletedDate": "2026-12-15T12:00:00.000Z",
+      "notes": "Deleted old promo login",
+      "login": {
+        "username": "john.doe@gmail.com",
+        "password": "abc",
+        "totp": null,
+        "uris": [{ "uri": "https://promo.example.com", "match": null }]
       }
     }
   ]

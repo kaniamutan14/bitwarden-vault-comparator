@@ -1,0 +1,370 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Vault Studio v2 — Bitwarden Explorer, Audit & Diff">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img class="brand-icon" src="/icons/icon.svg" alt="" width="34" height="34" />
+        <div class="brand-text">
+          <div class="brand-title">Vault Studio <span class="pill pill-accent">v2</span></div>
+          <div class="brand-sub">Local-only Bitwarden backup explorer &amp; diff</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button
+          id="privacyToggleBtn"
+          class="btn btn-sm hidden"
+          type="button"
+          title="Toggle sensitive value reveal (auto-locks after 60s)"
+        >
+          <span aria-hidden="true">🔒</span>
+          <span id="privacyToggleLabel">Safe Mode</span>
+        </button>
+
+        <button
+          id="themeToggleBtn"
+          class="btn btn-sm btn-icon"
+          type="button"
+          aria-label="Cycle color theme"
+          title="Theme: System"
+        >
+          <span id="themeIcon" aria-hidden="true">◐</span>
+        </button>
+
+        <button id="clearSessionBtn" class="btn btn-sm btn-danger hidden" type="button">
+          Clear
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="errorBanner" class="banner banner-error hidden" role="alert">
+      <span id="errorBannerText"></span>
+      <button id="dismissErrorBtn" class="btn btn-sm" type="button">Dismiss</button>
+    </div>
+
+    <div id="loadingBanner" class="banner banner-info hidden" role="status" aria-live="polite">
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="loadingText">Analyzing backup locally…</span>
+      </span>
+    </div>
+
+    <!-- Hidden native file inputs -->
+    <input id="fileInputSmart" type="file" accept=".json,application/json" multiple class="sr-only" />
+    <input id="fileInputSecond" type="file" accept=".json,application/json" class="sr-only" />
+
+    <!-- Welcome / Smart Dropzone -->
+    <section id="welcomeView">
+      <div class="hero">
+        <div class="hero-badge">
+          <span aria-hidden="true">🛡️</span>
+          <span>100% browser-side · Zero uploads · Works offline</span>
+        </div>
+        <h1>Explore, sort &amp; compare your Bitwarden backups.</h1>
+        <p>
+          Drop one unencrypted JSON export to sort by latest modification and audit vault health —
+          or drop two to detect password changes, 2FA updates, renamed folders, and cross-type moves.
+        </p>
+      </div>
+
+      <div id="dropzone" class="dropzone-card" role="region" aria-label="Upload Bitwarden JSON backups">
+        <div class="dropzone-icon" aria-hidden="true">📂</div>
+        <h2>Drop 1 or 2 Bitwarden JSON files</h2>
+        <p>Everything is parsed in your device's memory and wiped when you tap Clear or close the tab.</p>
+
+        <div class="dropzone-actions">
+          <button id="pickFilesBtn" class="btn btn-primary" type="button">
+            <span aria-hidden="true">＋</span>
+            Select JSON Backup(s)
+          </button>
+        </div>
+
+        <div class="demo-row">
+          <span>No file handy?</span>
+          <button id="demoExploreBtn" class="btn btn-sm" type="button">Explore sample vault</button>
+          <button id="demoCompareBtn" class="btn btn-sm" type="button">Compare 2 samples</button>
+        </div>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-item">
+          <strong>🔒 Redacted by Default</strong>
+          <span>Passwords, TOTP secrets, CVVs, notes, hidden fields &amp; history stay masked.</span>
+        </div>
+        <div class="trust-item">
+          <strong>🕒 Latest Modification Sort</strong>
+          <span>Instant timeline sorting, recency chips (7d / 30d / 90d), and Trash separation.</span>
+        </div>
+        <div class="trust-item">
+          <strong>🔍 3-Phase Smart Diff</strong>
+          <span>Stable ID, fuzzy matching, and Login ↔ Secure Note cross-type detection.</span>
+        </div>
+        <div class="trust-item">
+          <strong>📱 Mobile-First &amp; Offline</strong>
+          <span>Adaptive cards, bottom-sheet details, dark mode &amp; installable PWA support.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loaded Workspace -->
+    <section id="workspaceView" class="hidden" aria-label="Vault workspace">
+      <div class="session-bar">
+        <div id="fileBadges" class="file-badges"></div>
+
+        <div class="session-controls">
+          <button id="addSecondFileBtn" class="btn btn-sm" type="button">
+            <span aria-hidden="true">＋</span> Compare 2nd file
+          </button>
+          <button id="swapFilesBtn" class="btn btn-sm hidden" type="button" title="Swap Baseline A and Compare B">
+            ⇄ Swap A/B
+          </button>
+
+          <details id="exportMenu" class="export-menu">
+            <summary class="btn btn-sm">
+              <span aria-hidden="true">⬇</span> Export
+            </summary>
+            <div class="export-popover" role="menu">
+              <button id="exportHtmlBtn" type="button" role="menuitem">📄 Redacted HTML Report</button>
+              <button id="exportCsvBtn" type="button" role="menuitem">📊 Metadata CSV Ledger</button>
+              <button id="exportJsonBtn" type="button" role="menuitem" class="hidden">🧾 Redacted JSON Diff</button>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div id="warningsContainer"></div>
+
+      <div class="tabs" role="tablist" aria-label="Workspace mode">
+        <button
+          id="tabExplore"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panelExplore"
+        >
+          <span aria-hidden="true">🕒</span>
+          <span>Explore</span>
+          <span id="exploreTabCount" class="tab-count">0</span>
+        </button>
+        <button
+          id="tabCompare"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panelCompare"
+        >
+          <span aria-hidden="true">⇄</span>
+          <span>Compare</span>
+          <span id="compareTabCount" class="tab-count">—</span>
+        </button>
+        <button
+          id="tabAudit"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panelAudit"
+        >
+          <span aria-hidden="true">🩺</span>
+          <span>Audit</span>
+          <span id="auditTabCount" class="tab-count">0</span>
+        </button>
+      </div>
+
+      <!-- Explore & Sort Tab -->
+      <section id="panelExplore" role="tabpanel" aria-labelledby="tabExplore">
+        <div class="panel">
+          <div class="panel-body">
+            <div class="toolbar">
+              <div class="field">
+                <label for="exploreSearch">Search vault</label>
+                <input id="exploreSearch" type="search" placeholder="Name, username, domain, folder…" />
+              </div>
+              <div class="field">
+                <label for="exploreFolder">Folder</label>
+                <select id="exploreFolder">
+                  <option value="">All folders</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="exploreSort">Sort by</label>
+                <select id="exploreSort">
+                  <option value="modified_desc">Latest modified</option>
+                  <option value="modified_asc">Oldest modified</option>
+                  <option value="created_desc">Newest created</option>
+                  <option value="name_asc">Name (A → Z)</option>
+                  <option value="name_desc">Name (Z → A)</option>
+                  <option value="username_asc">Username (A → Z)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="exploreRecent">Modified window</label>
+                <select id="exploreRecent">
+                  <option value="0">Any date</option>
+                  <option value="7">Last 7 days</option>
+                  <option value="30">Last 30 days</option>
+                  <option value="90">Last 90 days</option>
+                  <option value="365">Last year</option>
+                  <option value="-1">Missing date</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="exploreChips" class="chip-row" aria-label="Quick filters"></div>
+
+            <div class="result-meta">
+              <span id="exploreCountText">0 items</span>
+              <button id="exploreResetBtn" class="btn btn-sm" type="button">Reset filters</button>
+            </div>
+          </div>
+
+          <div tabindex="0" role="region" aria-label="Vault items" class="table-region">
+            <table class="bw-table">
+              <caption class="sr-only">Sorted Bitwarden vault items</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Item</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Folder</th>
+                  <th scope="col">Security</th>
+                  <th scope="col">Modified</th>
+                </tr>
+              </thead>
+              <tbody id="exploreTableBody"></tbody>
+            </table>
+          </div>
+
+          <div id="exploreEmpty" class="empty-state hidden">No items match your current filters.</div>
+          <div id="exploreMoreWrap" class="load-more-wrap hidden">
+            <button id="exploreMoreBtn" class="btn" type="button">Show more items</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compare & Diff Tab -->
+      <section id="panelCompare" role="tabpanel" aria-labelledby="tabCompare" class="hidden">
+        <div id="compareEmptyPrompt" class="panel hidden">
+          <div class="empty-state">
+            <p style="margin:0 0 12px;">Load a second Bitwarden JSON export to compare changes side by side.</p>
+            <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+              <button id="comparePickBtn" class="btn btn-primary" type="button">Select 2nd JSON backup</button>
+              <button id="compareDemoBtn" class="btn" type="button">Load sample pair</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="compareContent" class="hidden">
+          <div id="compareKpis" class="kpi-grid kpi-grid-6"></div>
+
+          <div id="folderChangesPanel" class="panel hidden">
+            <div class="panel-head">
+              <h2>Folder &amp; Collection Changes</h2>
+              <span id="folderChangesCount" class="pill pill-accent">0</span>
+            </div>
+            <div id="folderChangesBody" class="panel-body"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-body">
+              <div class="toolbar">
+                <div class="field">
+                  <label for="compareSearch">Search changes</label>
+                  <input id="compareSearch" type="search" placeholder="Item name, username, folder, field…" />
+                </div>
+                <div class="field">
+                  <label for="compareCategory">Changed field</label>
+                  <select id="compareCategory">
+                    <option value="">All change types</option>
+                    <option value="password">Password</option>
+                    <option value="totp">2FA / TOTP</option>
+                    <option value="uri">URLs / URIs</option>
+                    <option value="notes">Notes</option>
+                    <option value="username">Username</option>
+                    <option value="name">Name</option>
+                    <option value="folder">Folder / Collection</option>
+                    <option value="card">Card</option>
+                    <option value="identity">Identity</option>
+                    <option value="fields">Custom Fields</option>
+                    <option value="history">Password History</option>
+                    <option value="passkey">Passkeys</option>
+                    <option value="trash">Trash Status</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="compareSort">Sort by</label>
+                  <select id="compareSort">
+                    <option value="kind">Diff group</option>
+                    <option value="modified_desc">Latest modified</option>
+                    <option value="confidence_desc">Match confidence</option>
+                    <option value="name_asc">Name (A → Z)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="compareThreshold">Fuzzy sensitivity</label>
+                  <select id="compareThreshold">
+                    <option value="0.45">Broad (45%)</option>
+                    <option value="0.55" selected>Balanced (55%)</option>
+                    <option value="0.7">Strict (70%)</option>
+                    <option value="0.85">Very strict (85%)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="result-meta">
+                <span id="compareCountText">0 differences</span>
+                <button id="compareResetBtn" class="btn btn-sm" type="button">Reset diff filters</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="compareList" class="diff-list"></div>
+          <div id="compareEmpty" class="panel hidden">
+            <div class="empty-state">No differences match your current filter.</div>
+          </div>
+          <div id="compareMoreWrap" class="load-more-wrap hidden">
+            <button id="compareMoreBtn" class="btn" type="button">Show more changes</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vault Health Audit Tab -->
+      <section id="panelAudit" role="tabpanel" aria-labelledby="tabAudit" class="hidden">
+        <div id="auditContent"></div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      Vault Studio v2 · Processed 100% locally in your browser ·
+      <a href="https://github.com/kaniamutan14/bitwarden-vault-comparator" target="_blank" rel="noopener noreferrer">
+        GitHub
+      </a>
+    </footer>
+  </main>
+
+  <!-- Native Modal / Bottom Sheet for Item & Diff Details -->
+  <dialog id="detailDialog" class="detail-dialog" closedby="any" aria-labelledby="detailDialogTitle">
+    <div class="dialog-surface">
+      <div class="dialog-head">
+        <div style="min-inline-size:0;">
+          <div id="detailDialogBadges" class="badge-group"></div>
+          <h2 id="detailDialogTitle">Item Details</h2>
+        </div>
+        <button id="detailDialogClose" class="btn btn-sm btn-icon" type="button" aria-label="Close details">
+          ✕
+        </button>
+      </div>
+      <div id="detailDialogBody" class="dialog-body"></div>
+    </div>
+  </dialog>
+
+  <script>
+    import '../scripts/app';
+  </script>
+</Layout>

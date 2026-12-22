@@ -1,0 +1,27 @@
+{
+  "name": "bitwarden-vault-studio",
+  "type": "module",
+  "version": "2.0.0",
+  "description": "Local-first, offline PWA to explore, sort, audit, and compare Bitwarden JSON exports — zero server uploads.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@vite-pwa/astro": "^2.0.5",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

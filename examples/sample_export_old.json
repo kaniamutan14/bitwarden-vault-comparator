@@ -1,9 +1,10 @@
 {
   "encrypted": false,
   "folders": [
-    {"id": "f1a2b3c4-0000-0000-0000-000000000001", "name": "Email"},
-    {"id": "f1a2b3c4-0000-0000-0000-000000000002", "name": "Social Media"},
-    {"id": "f1a2b3c4-0000-0000-0000-000000000003", "name": "Finance"}
+    { "id": "f1a2b3c4-0000-0000-0000-000000000001", "name": "Email" },
+    { "id": "f1a2b3c4-0000-0000-0000-000000000002", "name": "Social Media" },
+    { "id": "f1a2b3c4-0000-0000-0000-000000000003", "name": "Finance" },
+    { "id": "f1a2b3c4-0000-0000-0000-000000000004", "name": "Legacy Apps" }
   ],
   "items": [
     {
@@ -12,15 +13,22 @@
       "name": "Gmail - Personal",
       "folderId": "f1a2b3c4-0000-0000-0000-000000000001",
       "favorite": true,
-      "notes": "Primary email. Recovery phone: 555-0100",
+      "reprompt": 0,
+      "creationDate": "2021-03-14T09:12:00.000Z",
+      "revisionDate": "2026-06-15T14:22:10.000Z",
+      "notes": "Primary email.\nRecovery phone: 555-0100\nBackup contact: family@example.com",
       "login": {
         "username": "john.doe@gmail.com",
         "password": "MyGm@ilP4ss2024!",
         "totp": "otpauth://totp/Google:john.doe@gmail.com?secret=JBSWY3DPEHPK3PXP&issuer=Google",
-        "uris": [{"uri": "https://mail.google.com", "match": null}]
+        "uris": [{ "uri": "https://mail.google.com", "match": null }]
       },
       "fields": [
-        {"name": "Recovery Email", "value": "backup@yahoo.com", "type": 0}
+        { "name": "Recovery Email", "value": "backup@yahoo.com", "type": 0 },
+        { "name": "Support PIN", "value": "948271", "type": 1 }
+      ],
+      "passwordHistory": [
+        { "password": "OldGm@ilPass2022!", "lastUsedDate": "2024-01-10T10:00:00.000Z" }
       ]
     },
     {
@@ -29,12 +37,15 @@
       "name": "Twitter",
       "folderId": "f1a2b3c4-0000-0000-0000-000000000002",
       "favorite": false,
+      "reprompt": 0,
+      "creationDate": "2020-07-02T18:05:00.000Z",
+      "revisionDate": "2026-04-08T11:30:00.000Z",
       "notes": "2FA backup codes:\n11111111\n22222222\n33333333",
       "login": {
         "username": "johndoe",
         "password": "Tw1tter_Pass!",
         "totp": null,
-        "uris": [{"uri": "https://twitter.com", "match": null}]
+        "uris": [{ "uri": "https://twitter.com", "match": null }]
       }
     },
     {
@@ -43,12 +54,15 @@
       "name": "Bank of America",
       "folderId": "f1a2b3c4-0000-0000-0000-000000000003",
       "favorite": false,
+      "reprompt": 1,
+      "creationDate": "2019-11-20T08:00:00.000Z",
+      "revisionDate": "2025-12-01T16:45:00.000Z",
       "notes": "Checking account #12345",
       "login": {
         "username": "john_boa",
         "password": "B0A_Secur3!",
         "totp": "otpauth://totp/BoA?secret=AABBCCDD",
-        "uris": [{"uri": "https://www.bankofamerica.com", "match": null}]
+        "uris": [{ "uri": "https://www.bankofamerica.com", "match": null }]
       }
     },
     {
@@ -56,12 +70,15 @@
       "type": 1,
       "name": "Netflix",
       "favorite": false,
+      "reprompt": 0,
+      "creationDate": "2022-01-05T20:15:00.000Z",
+      "revisionDate": "2026-01-19T19:00:00.000Z",
       "notes": null,
       "login": {
         "username": "john.doe@gmail.com",
-        "password": "N3tflix_2024!",
+        "password": "Shared_Password_123!",
         "totp": null,
-        "uris": [{"uri": "https://www.netflix.com", "match": null}]
+        "uris": [{ "uri": "https://www.netflix.com", "match": null }]
       }
     },
     {
@@ -69,14 +86,21 @@
       "type": 2,
       "name": "Server SSH Keys",
       "favorite": false,
-      "notes": "Production: ssh-rsa AAAA...key1\nStaging: ssh-rsa AAAA...key2",
-      "secureNote": {"type": 0}
+      "reprompt": 0,
+      "creationDate": "2023-05-11T12:00:00.000Z",
+      "revisionDate": "2026-05-22T09:10:00.000Z",
+      "notes": "Production: ssh-ed25519 AAAAC3...key1\nStaging: ssh-ed25519 AAAAC3...key2",
+      "secureNote": { "type": 0 }
     },
     {
       "id": "a1b2c3d4-0000-0000-0000-000000000006",
       "type": 3,
       "name": "Visa Platinum",
+      "folderId": "f1a2b3c4-0000-0000-0000-000000000003",
       "favorite": false,
+      "reprompt": 1,
+      "creationDate": "2022-08-18T10:30:00.000Z",
+      "revisionDate": "2025-09-01T10:30:00.000Z",
       "notes": null,
       "card": {
         "cardholderName": "John Doe",
@@ -92,6 +116,9 @@
       "type": 4,
       "name": "Personal Identity",
       "favorite": false,
+      "reprompt": 0,
+      "creationDate": "2021-01-10T07:00:00.000Z",
+      "revisionDate": "2025-06-12T15:20:00.000Z",
       "notes": null,
       "identity": {
         "title": "Mr",
@@ -110,13 +137,17 @@
       "id": "a1b2c3d4-0000-0000-0000-000000000008",
       "type": 1,
       "name": "Old Forum Account",
+      "folderId": "f1a2b3c4-0000-0000-0000-000000000004",
       "favorite": false,
+      "reprompt": 0,
+      "creationDate": "2018-04-03T13:10:00.000Z",
+      "revisionDate": "2020-02-14T10:00:00.000Z",
       "notes": "Haven't used this in years",
       "login": {
         "username": "jdoe2020",
         "password": "forum123",
         "totp": null,
-        "uris": [{"uri": "https://oldforum.example.com", "match": null}]
+        "uris": [{ "uri": "https://oldforum.example.com", "match": null }]
       }
     }
   ]
