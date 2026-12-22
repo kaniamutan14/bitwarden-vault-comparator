@@ -1,27 +1,33 @@
 # Bitwarden export files (NEVER commit these)
 *.json
 !examples/*.json
+!package.json
+!package-lock.json
+!tsconfig.json
 
 # HTML reports (may contain sensitive data)
 report*.html
+*_report.html
 
-# Python
+# Node / Astro
+node_modules/
+dist/
+.astro/
+build/
+
+# Python (legacy/)
 __pycache__/
 *.py[cod]
 *$py.class
 *.egg-info/
-dist/
-build/
 *.egg
 .eggs/
-
-# Virtual environments
 venv/
 .venv/
 env/
 .env/
 
-# IDE / Editor
+# IDE / Editor / OS
 .vscode/
 .idea/
 *.swp
@@ -29,6 +35,4 @@ env/
 *~
 .DS_Store
 Thumbs.db
-
-# OS
 desktop.ini
